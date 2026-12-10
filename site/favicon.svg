@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #161514; }
+    text { fill: #F5F3EE; }
+    circle { fill: #C2410C; }
+    @media (prefers-color-scheme: dark) { rect { fill: #F5F3EE; } text { fill: #161514; } circle { fill: #F0844A; } }
+  </style>
+  <rect width="64" height="64" rx="14"/>
+  <text x="17" y="48" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic">L</text>
+  <circle cx="46" cy="44" r="5"/>
+</svg>
