@@ -143,7 +143,7 @@ data "aws_cloudfront_origin_request_policy" "all_viewer_except_host" {
 
 resource "aws_cloudfront_distribution" "site" {
   comment             = "${var.domain} resume"
-  enabled             = true
+  enabled             = var.site_enabled
   is_ipv6_enabled     = true
   http_version        = "http2and3"
   price_class         = "PriceClass_100"
@@ -229,6 +229,7 @@ resource "aws_cloudfront_distribution" "site" {
 # ---------------------------------------------------------------------------
 
 resource "cloudflare_dns_record" "apex" {
+  count   = var.site_enabled ? 1 : 0
   zone_id = var.cloudflare_zone_id
   name    = var.domain
   type    = "CNAME"
@@ -239,6 +240,7 @@ resource "cloudflare_dns_record" "apex" {
 }
 
 resource "cloudflare_dns_record" "www" {
+  count   = var.site_enabled ? 1 : 0
   zone_id = var.cloudflare_zone_id
   name    = local.www_domain
   type    = "CNAME"
@@ -246,4 +248,15 @@ resource "cloudflare_dns_record" "www" {
   ttl     = 1
   proxied = false
   comment = "Resume site on CloudFront (terraform)"
+}
+
+# The DNS records became conditional (count); keep the existing ones in state.
+moved {
+  from = cloudflare_dns_record.apex
+  to   = cloudflare_dns_record.apex[0]
+}
+
+moved {
+  from = cloudflare_dns_record.www
+  to   = cloudflare_dns_record.www[0]
 }

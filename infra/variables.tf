@@ -33,6 +33,12 @@ variable "create_github_oidc_provider" {
   default     = true
 }
 
+variable "site_enabled" {
+  description = "false takes the site offline: removes the apex/www DNS records and disables the CloudFront distribution, so no request reaches AWS. Everything else is kept."
+  type        = bool
+  default     = true
+}
+
 variable "initial_visitor_count" {
   description = "Starting value of the counter, written only when the table is first created."
   type        = number
