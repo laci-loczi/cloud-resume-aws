@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) and fill in.
+cloudflare_zone_id = "paste-the-zone-id-from-the-cloudflare-overview-page"
+
+# Optional
+# initial_visitor_count       = 403
+# create_github_oidc_provider = false   # if IAM already lists token.actions.githubusercontent.com
