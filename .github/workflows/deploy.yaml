@@ -37,9 +37,8 @@ jobs:
     # Runs only on main, and only once the infrastructure exists (repo variables set).
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_ROLE_ARN != ''
     runs-on: ubuntu-latest
-    environment:
-      name: production
-      url: https://loczidity.me
+    # No `environment:` here: it would change the OIDC subject claim to
+    # "environment:<name>", which the IAM role's trust policy does not accept.
     permissions:
       contents: read
       id-token: write # OIDC: exchange the GitHub token for a short AWS session
