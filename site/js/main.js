@@ -1,90 +1,92 @@
 "use strict";
 
 /* ---------------------------------------------------------------
-   Translations. English lives in the HTML itself (the default and
-   what crawlers see); this table holds the Hungarian strings.
+   Copy. English lives in the HTML (default, what crawlers see);
+   HU holds the Hungarian strings. STR holds text built at runtime.
    --------------------------------------------------------------- */
 const HU = {
   "skip": "Ugrás a tartalomra",
   "nav.work": "Munkák",
-  "nav.experience": "Tapasztalat",
-  "nav.skills": "Készségek",
+  "nav.cv": "Önéletrajz",
   "nav.contact": "Kapcsolat",
 
-  "hero.kicker": "Önéletrajz — Budapest",
-  "hero.lede": "Mérnökinformatikus hallgató a BME VIK-en. Szerverless rendszereket, konténeres platformokat és az ezeket kiszállító pipeline-okat építek.",
-  "facts.based": "Helyszín",
-  "facts.basedValue": "Budapest",
-  "facts.studying": "Tanulmányok",
-  "facts.studyingValue": "Mérnökinformatikus BSc",
-  "facts.graduating": "Diploma",
-  "facts.graduatingValue": "2027. január",
-  "facts.visitor": "Látogató",
-  "facts.no": "#",
-  "cta.cv": "Önéletrajz letöltése",
+  "hero.title": "Felhő-infrastruktúrát építek, ami a legjobb értelemben unalmas: reprodukálható, biztonságos és ingyen fut.",
+  "hero.sub": "Cloud Kubernetes platformmérnök vagyok, a BME VIK mérnökinformatikus szakát 2027 januárjában fejezem be.",
+  "hero.cv": "Önéletrajz letöltése",
+  "hero.contact": "Írj nekem",
 
-  "about.title": "Rólam",
-  "about.p1": "Mérnökinformatikát tanulok a Budapesti Műszaki és Gazdaságtudományi Egyetemen, Intelligens hálózatok szakirányon. A szoftverek infrastruktúra-oldala vonz: felhőarchitektúrák, konténerek, és az az automatizálás, amitől egy git pushból futó rendszer lesz.",
-  "about.p2": "Otthonosan mozgok Linux és Windows környezetben. Egyetemi és saját projektekben gyakorlatot szereztem AWS-sel, Dockerrel, Kubernetesszel, CI/CD pipeline-okkal és Gittel, emellett Pythonban, C#-ban, Javában és JavaScriptben fejlesztek. Precíz és célorientált vagyok, gyorsan tanulok, és jól dolgozom csapatban.",
+  "trace.title": "Így jutott el hozzád ez az oldal",
+  "trace.note": "Most mérte a böngésződ",
+  "trace.dns": "DNS · Cloudflare",
+  "trace.connect": "Kapcsolat · TLS",
+  "trace.edge": "CloudFront edge",
+  "trace.download": "Letöltés",
+  "trace.total": "Összesen",
+  "trace.deployed": "Deploy",
+  "trace.cost": "Üzemeltetés",
+  "trace.costValue": "0 $ / hó",
+  "trace.visitor": "Látogató",
 
   "work.title": "Válogatott munkák",
   "work.p1.title": "Ez a weboldal",
-  "work.p1.sub": "Szerverless önéletrajz AWS-en, nulla futási költséggel.",
-  "work.p1.body": "A statikus fájlok egy privát S3 bucketben vannak, CloudFront mögött. A látogatószámláló egy Lambda függvény, publikus végpont nélkül: a CloudFront minden /api kérést aláír, és a függvény csak aláírt hívásra válaszol. Minden erőforrás Terraformban van leírva, a GitHub Actions pedig rövid életű OIDC hitelesítéssel deployol, így sehol nincs eltárolt hozzáférési kulcs.",
-  "work.p1.figure": "1. ábra — A kérések és a deploy útja. Minden, ami a képen van, Terraform.",
-  "work.source": "Forráskód",
+  "work.p1.body": "Statikus oldal privát S3 bucketben, CloudFront Free csomag mögött, végig Terraformban, a GitHub Actions OIDC-vel deployolja. Nincs hozzáférési kulcs, nincs publikus API.",
+  "work.source": "Forráskód →",
+  "work.thesis.title": "Tanulmányi előrehaladás-tervező (szakdolgozat)",
+  "work.thesis.body": "Memóriában dolgozza fel a Neptun-törzslapot, és megmutatja a krediteket, a diplomához hiányzó követelményeket, a legkorábbi végzést és kiegyensúlyozott féléves terveket a BME VIK öt szakjára. Állapotmentes Go szolgáltatások NATS JetStreamen, React felület, Argo CD-vel Kubernetesre telepítve.",
   "work.p2.title": "Kubernetes mikroszolgáltatás-klaszter",
-  "work.p2.sub": "Eseményvezérelt rendszer saját üzemeltetésű klaszteren.",
-  "work.p2.body": "Mikroszolgáltatások Kubernetesen, amelyeket nyitott portok helyett egy Cloudflare Tunnel tesz elérhetővé zero-trust belépési pontként. A képfeldolgozás aszinkron módon, Redis Pub/Sub-on keresztül történik, a klaszter élő CPU- és memóriatelemetriát közvetít WebSocketen, a szolgáltatásokat pedig Jenkins pipeline építi és telepíti.",
+  "work.p2.body": "Saját üzemeltetésű klaszter, amit nyitott portok helyett Cloudflare Tunnel tesz elérhetővé. Redis Pub/Sub képfeldolgozó pipeline, élő telemetria WebSocketen, minden szolgáltatást Jenkins épít.",
 
-  "exp.title": "Tapasztalat",
-  "exp.e1.when": "2022. feb. – júl.",
-  "exp.e1.role": "Junior IT munkatárs",
-  "exp.e1.b1": "Napi IT-támogatás és rendszergazdai feladatok.",
-  "exp.e1.b2": "Felhasználó- és jogosultságkezelés Active Directoryban és Jirában.",
-  "exp.e1.b3": "Projektcsapatok munkájában való részvétel az infrastruktúra-csapat mellett.",
+  "cv.experience": "Tapasztalat",
+  "cv.ibmRole": "Cloud Kubernetes Platform Engineer",
+  "cv.ibmDetail": "2026. ápr. – jelenleg · Terraform CI, szolgáltatások VPC-klaszterre költöztetése, átállás NGINX-ről Traefikre",
+  "cv.role": "Junior IT munkatárs",
+  "cv.roleDetail": "2022. feb. – júl. · IT-támogatás, Active Directory és Jira adminisztráció",
+  "cv.education": "Tanulmányok",
+  "cv.degree": "Mérnökinformatikus BSc",
+  "cv.degreeDetail": "Intelligens hálózatok · várhatóan 2027. január",
+  "cv.tools": "Eszközök",
+  "cv.languages": "Nyelvek",
+  "cv.languagesValue": "Magyar (anyanyelv), angol (C1)",
 
-  "edu.title": "Tanulmányok",
-  "edu.e1.when": "Várhatóan 2027. jan.",
-  "edu.e1.degree": "Mérnökinformatikus BSc",
-  "edu.e1.school": "Budapesti Műszaki és Gazdaságtudományi Egyetem (BME VIK)",
-  "edu.e1.body": "Intelligens hálózatok szakirány, felhőnatív rendszerekre, konténerizációra, Kubernetesre és AWS-re fókuszálva.",
+  "foot.cv": "Önéletrajz",
+};
 
-  "skills.title": "Készségek",
-  "skills.cloud": "Felhő",
-  "skills.containers": "Konténerek",
-  "skills.cicd": "CI/CD",
-  "skills.code": "Programozás",
-  "skills.systems": "Rendszerek",
-  "skills.systemsValue": "Linux · Windows · Active Directory · Hálózati alapismeretek",
-  "skills.languages": "Nyelvek",
-  "skills.languagesValue": "Magyar (anyanyelv) · Angol (C1)",
-
-  "contact.title": "Kapcsolat",
-  "contact.lead": "Van egy pozíciód, egy projekted vagy egy kérdésed? Írj nekem.",
-
-  "footer.stack": "S3 · CloudFront · Lambda · DynamoDB · Terraform — 0 $ / hó",
-  "footer.top": "Vissza a tetejére ↑",
+const STR = {
+  en: { cached: "cached", reused: "reused", local: "local preview", unknown: "unknown" },
+  hu: { cached: "gyorsítótár", reused: "újrahasznált", local: "helyi előnézet", unknown: "ismeretlen" },
 };
 
 const META = {
   en: {
     title: "László Lóczi — Cloud & DevOps",
-    description: "László Lóczi — computer engineering student at BME VIK, building serverless systems, container platforms and the pipelines that ship them.",
+    description: "László Lóczi builds cloud infrastructure that is reproducible, secure and free to run. Computer Engineering student at BME VIK.",
     cv: "/assets/cv/laszlo-loczi-cv-en.pdf",
   },
   hu: {
     title: "Lóczi László — Cloud & DevOps",
-    description: "Lóczi László — mérnökinformatikus hallgató a BME VIK-en. Szerverless rendszerek, konténeres platformok és CI/CD.",
+    description: "Lóczi László reprodukálható, biztonságos és ingyen futó felhő-infrastruktúrát épít. Mérnökinformatikus hallgató a BME VIK-en.",
     cv: "/assets/cv/laszlo-loczi-cv-hu.pdf",
   },
 };
+
+// CloudFront edge locations are named after the nearest airport (IATA code).
+const AIRPORTS = {
+  AMS: "Amsterdam", ARN: "Stockholm", ATH: "Athens", BCN: "Barcelona", BER: "Berlin", BRU: "Brussels",
+  BUD: "Budapest", CDG: "Paris", CPH: "Copenhagen", DUB: "Dublin", DUS: "Düsseldorf", FCO: "Rome",
+  FRA: "Frankfurt", HAM: "Hamburg", HEL: "Helsinki", IAD: "Washington", JFK: "New York", LHR: "London",
+  LIS: "Lisbon", MAD: "Madrid", MAN: "Manchester", MRS: "Marseille", MUC: "Munich", MXP: "Milan",
+  NRT: "Tokyo", OSL: "Oslo", OTP: "Bucharest", PRG: "Prague", SFO: "San Francisco", SIN: "Singapore",
+  SOF: "Sofia", TXL: "Berlin", VIE: "Vienna", WAW: "Warsaw", ZAG: "Zagreb", ZRH: "Zurich",
+};
+
+const state = { lang: "en", timing: null, build: null, pop: null, local: location.protocol === "file:" };
 
 /* ---------- i18n ---------- */
 const nodes = Array.from(document.querySelectorAll("[data-i18n]"));
 const EN = Object.fromEntries(nodes.map((el) => [el.dataset.i18n, el.textContent]));
 
 function setLanguage(lang) {
+  state.lang = lang;
   const table = lang === "hu" ? HU : EN;
   for (const el of nodes) {
     const text = table[el.dataset.i18n];
@@ -95,67 +97,109 @@ function setLanguage(lang) {
   document.title = meta.title;
   document.querySelector('meta[name="description"]').setAttribute("content", meta.description);
   document.querySelectorAll("[data-cv]").forEach((a) => a.setAttribute("href", meta.cv));
-  document.querySelectorAll("[data-lang]").forEach((b) =>
-    b.setAttribute("aria-pressed", String(b.dataset.lang === lang))
-  );
-  try { localStorage.setItem("lang", lang); } catch (e) { /* ignore */ }
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("lang", lang); } catch (e) { /* storage blocked */ }
+  renderTrace();
 }
 
-document.querySelectorAll("[data-lang]").forEach((b) =>
-  b.addEventListener("click", () => setLanguage(b.dataset.lang))
-);
-if (document.documentElement.lang === "hu") setLanguage("hu");
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
-/* ---------- Visitor counter ----------
-   Same-origin call: CloudFront routes /api/* to the Lambda origin and
-   signs the request. A cookie set by the API keeps reloads from counting. */
-async function loadVisitorCount() {
-  const out = document.getElementById("visitor-count");
-  if (!out || location.protocol === "file:") { if (out) out.textContent = "—"; return; }
+/* ---------- Trace: measure this page load ---------- */
+const trace = document.querySelector(".trace");
+const t = (key) => STR[state.lang][key];
+const ms = (v) => `${Math.max(0, Math.round(v))} ms`;
+
+function measure() {
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (!nav || !nav.responseEnd) return null;
+  const tlsStart = nav.secureConnectionStart > 0 ? nav.secureConnectionStart : nav.connectStart;
+  return {
+    dns: { start: nav.domainLookupStart, dur: nav.domainLookupEnd - nav.domainLookupStart },
+    connect: { start: nav.connectStart, dur: nav.connectEnd - nav.connectStart, tls: nav.connectEnd - tlsStart },
+    edge: { start: nav.requestStart, dur: nav.responseStart - nav.requestStart },
+    download: { start: nav.responseStart, dur: nav.responseEnd - nav.responseStart },
+    total: nav.responseEnd - nav.startTime,
+  };
+}
+
+function relativeTime(iso) {
+  const then = Date.parse(iso);
+  if (Number.isNaN(then)) return null;
+  const rtf = new Intl.RelativeTimeFormat(state.lang, { numeric: "auto" });
+  const s = Math.round((then - Date.now()) / 1000);
+  const units = [["day", 86400], ["hour", 3600], ["minute", 60]];
+  for (const [unit, size] of units) if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit);
+  return rtf.format(s, "second");
+}
+
+function renderTrace() {
+  const m = state.timing;
+  if (m) {
+    const total = Math.max(m.total, 1);
+    for (const row of trace.querySelectorAll(".row")) {
+      const step = m[row.dataset.step];
+      const bar = row.querySelector(".row__bar");
+      const value = row.querySelector(".row__value");
+      const quiet = step.dur < 0.5 && (row.dataset.step === "dns" || row.dataset.step === "connect");
+      bar.style.setProperty("--start", `${(step.start / total) * 100}%`);
+      bar.style.setProperty("--size", quiet ? "0px" : `max(3px, ${(step.dur / total) * 100}%)`);
+      value.textContent = quiet ? t(row.dataset.step === "dns" ? "cached" : "reused") : ms(step.dur);
+      value.classList.toggle("is-quiet", quiet);
+    }
+    document.getElementById("trace-total").textContent = ms(m.total);
+    requestAnimationFrame(() => trace.classList.add("is-measured"));
+  }
+
+  const popEl = document.getElementById("trace-pop");
+  if (state.pop) {
+    const code = state.pop.slice(0, 3).toUpperCase();
+    popEl.textContent = `· ${AIRPORTS[code] || code} (${state.pop.split("-")[0]})`;
+  }
+
+  const deployEl = document.getElementById("trace-deploy");
+  if (state.build && state.build.commit) {
+    const when = relativeTime(state.build.deployedAt);
+    deployEl.textContent = `${state.build.commit.slice(0, 7)}${when ? " · " + when : ""}`;
+  } else if (state.local) {
+    deployEl.textContent = t("local");
+  }
+}
+
+async function loadEdgeAndBuild() {
+  if (state.local) return;
+  try {
+    const res = await fetch("/build.json", { cache: "no-store" });
+    state.pop = res.headers.get("x-amz-cf-pop");
+    if (res.ok) state.build = await res.json();
+  } catch (e) { /* stays "—" */ }
+  renderTrace();
+}
+
+async function loadVisitor() {
+  const wrap = document.getElementById("trace-visitor-wrap");
+  if (state.local) { wrap.hidden = true; return; }
   try {
     const res = await fetch("/api/visitors", { credentials: "same-origin", cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     const { count } = await res.json();
-    out.textContent = String(count).padStart(4, "0");
-  } catch (err) {
-    out.textContent = "—";
+    document.getElementById("trace-visitor").textContent = `#${String(count).padStart(4, "0")}`;
+  } catch (e) {
+    wrap.hidden = true;
   }
 }
-loadVisitorCount();
 
-/* ---------- Reveal on scroll ---------- */
-const reveal = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
-    }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-  reveal.forEach((el) => io.observe(el));
-} else {
-  reveal.forEach((el) => el.classList.add("is-visible"));
+/* ---------- Start ---------- */
+if (document.documentElement.lang === "hu") setLanguage("hu");
+
+function onLoaded() {
+  // responseEnd is final once the load event has fired.
+  setTimeout(() => {
+    state.timing = measure();
+    renderTrace();
+  }, 0);
 }
+if (document.readyState === "complete") onLoaded();
+else window.addEventListener("load", onLoaded, { once: true });
 
-/* ---------- Top bar border + active nav ---------- */
-const topbar = document.querySelector(".topbar");
-const onScroll = () => topbar.classList.toggle("is-scrolled", window.scrollY > 8);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-const navLinks = new Map(
-  Array.from(document.querySelectorAll(".nav a")).map((a) => [a.getAttribute("href").slice(1), a])
-);
-if ("IntersectionObserver" in window) {
-  const spy = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const link = navLinks.get(e.target.id);
-      if (link && e.isIntersecting) {
-        navLinks.forEach((l) => l.classList.remove("is-active"));
-        link.classList.add("is-active");
-      }
-    }
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  navLinks.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
-}
-
-document.getElementById("year").textContent = String(new Date().getFullYear());
+loadEdgeAndBuild();
+loadVisitor();

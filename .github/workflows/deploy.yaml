@@ -50,16 +50,21 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION || 'eu-central-1' }}
 
+      - name: Write build info (shown on the page)
+        run: |
+          printf '{"commit":"%s","deployedAt":"%s","run":"%s"}\n' \
+            "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" > site/build.json
+
       - name: Upload assets (cached for a day)
         run: >
           aws s3 sync site/ "s3://${{ vars.S3_BUCKET }}" --delete
-          --exclude "*.html"
+          --exclude "*.html" --exclude "build.json"
           --cache-control "public, max-age=86400"
 
-      - name: Upload pages (always revalidated)
+      - name: Upload pages and build info (always revalidated)
         run: >
           aws s3 sync site/ "s3://${{ vars.S3_BUCKET }}" --delete
-          --exclude "*" --include "*.html"
+          --exclude "*" --include "*.html" --include "build.json"
           --cache-control "no-cache"
 
       - name: Invalidate CloudFront
