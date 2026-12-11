@@ -74,55 +74,16 @@ resource "aws_cloudfront_function" "redirect_www" {
 }
 
 # ---------------------------------------------------------------------------
-# Security headers on every response
+# Security headers on every response (viewer-response function; the Free
+# pricing plan does not allow custom response headers policies)
 # ---------------------------------------------------------------------------
 
-resource "aws_cloudfront_response_headers_policy" "security" {
-  name = "${var.project}-security-headers"
-
-  security_headers_config {
-    content_security_policy {
-      override = true
-      content_security_policy = join("; ", [
-        "default-src 'self'",
-        "script-src 'self'",
-        "style-src 'self'",
-        "img-src 'self' data:",
-        "font-src 'self'",
-        "connect-src 'self'",
-        "object-src 'none'",
-        "base-uri 'self'",
-        "form-action 'none'",
-        "frame-ancestors 'none'",
-        "upgrade-insecure-requests",
-      ])
-    }
-    strict_transport_security {
-      override                   = true
-      access_control_max_age_sec = 31536000
-      include_subdomains         = false
-      preload                    = false
-    }
-    content_type_options {
-      override = true
-    }
-    frame_options {
-      override     = true
-      frame_option = "DENY"
-    }
-    referrer_policy {
-      override        = true
-      referrer_policy = "strict-origin-when-cross-origin"
-    }
-  }
-
-  custom_headers_config {
-    items {
-      header   = "Permissions-Policy"
-      value    = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-      override = true
-    }
-  }
+resource "aws_cloudfront_function" "security_headers" {
+  name    = "${var.project}-security-headers"
+  runtime = "cloudfront-js-2.0"
+  comment = "CSP, HSTS and other security headers"
+  publish = true
+  code    = file("${path.module}/functions/security-headers.js")
 }
 
 data "aws_cloudfront_cache_policy" "optimized" {
@@ -146,7 +107,7 @@ resource "aws_cloudfront_distribution" "site" {
   enabled             = var.site_enabled
   is_ipv6_enabled     = true
   http_version        = "http2and3"
-  price_class         = "PriceClass_100"
+  price_class         = "PriceClass_All"
   default_root_object = "index.html"
   aliases             = [var.domain, local.www_domain]
 
@@ -170,30 +131,38 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   default_cache_behavior {
-    target_origin_id           = "s3-site"
-    viewer_protocol_policy     = "redirect-to-https"
-    allowed_methods            = ["GET", "HEAD"]
-    cached_methods             = ["GET", "HEAD"]
-    compress                   = true
-    cache_policy_id            = data.aws_cloudfront_cache_policy.optimized.id
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+    target_origin_id       = "s3-site"
+    viewer_protocol_policy = "redirect-to-https"
+    allowed_methods        = ["GET", "HEAD"]
+    cached_methods         = ["GET", "HEAD"]
+    compress               = true
+    cache_policy_id        = data.aws_cloudfront_cache_policy.optimized.id
 
     function_association {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.redirect_www.arn
     }
+
+    function_association {
+      event_type   = "viewer-response"
+      function_arn = aws_cloudfront_function.security_headers.arn
+    }
   }
 
   ordered_cache_behavior {
-    path_pattern               = "/api/*"
-    target_origin_id           = "api"
-    viewer_protocol_policy     = "https-only"
-    allowed_methods            = ["GET", "HEAD"]
-    cached_methods             = ["GET", "HEAD"]
-    compress                   = true
-    cache_policy_id            = data.aws_cloudfront_cache_policy.disabled.id
-    origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+    path_pattern             = "/api/*"
+    target_origin_id         = "api"
+    viewer_protocol_policy   = "https-only"
+    allowed_methods          = ["GET", "HEAD"]
+    cached_methods           = ["GET", "HEAD"]
+    compress                 = true
+    cache_policy_id          = data.aws_cloudfront_cache_policy.disabled.id
+    origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
+
+    function_association {
+      event_type   = "viewer-response"
+      function_arn = aws_cloudfront_function.security_headers.arn
+    }
   }
 
   # The bucket is private, so a missing key answers 403: show the 404 page.
@@ -221,6 +190,13 @@ resource "aws_cloudfront_distribution" "site" {
     acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
+  }
+
+  # The CloudFront Free flat-rate plan (subscribed in the console) manages the
+  # edge locations and attaches its own WAF web ACL. Leave both to the plan,
+  # or an apply would push the distribution out of what the plan allows.
+  lifecycle {
+    ignore_changes = [price_class, web_acl_id]
   }
 }
 
